@@ -1,6 +1,6 @@
 context:
   name: miniz
-  version: "3.1.1"
+  version: "3.1.2"
 
 package:
   name: ${{ name }}
@@ -8,31 +8,19 @@ package:
 
 source:
   url: https://github.com/richgel999/miniz/archive/refs/tags/${{ version }}.tar.gz
-  sha256: 8bb29c7bd6f22356e5583e794bed4a0b3e6dfcbcadb49974fc9270ccca1e5557
+  sha256: 98468f8924934b723276680f85238b6c78bf1f8b49b4459cc9b7214a20e2e9fb
 
 build:
   number: 0
   script:
     - if: unix
       then:
-        - cmake -G Ninja -B build -S .
-            ${CMAKE_ARGS}
-            -DBUILD_SHARED_LIBS=ON
-            -DBUILD_EXAMPLES=OFF
-            -DBUILD_TESTS=OFF
-            -DBUILD_FUZZERS=OFF
-            -DINSTALL_PROJECT=ON
+        - cmake -G Ninja -B build -S . ${CMAKE_ARGS} -DBUILD_SHARED_LIBS=ON -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF -DBUILD_FUZZERS=OFF -DINSTALL_PROJECT=ON
         - cmake --build build -j ${CPU_COUNT}
         - cmake --install build
     - if: win
       then:
-        - cmake -G Ninja -B build -S .
-            %CMAKE_ARGS%
-            -DBUILD_SHARED_LIBS=ON
-            -DBUILD_EXAMPLES=OFF
-            -DBUILD_TESTS=OFF
-            -DBUILD_FUZZERS=OFF
-            -DINSTALL_PROJECT=ON
+        - cmake -G Ninja -B build -S . %CMAKE_ARGS% -DBUILD_SHARED_LIBS=ON -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF -DBUILD_FUZZERS=OFF -DINSTALL_PROJECT=ON
         - cmake --build build -j %CPU_COUNT%
         - cmake --install build
 
